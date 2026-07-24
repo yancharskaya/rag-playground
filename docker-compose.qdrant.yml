@@ -1,0 +1,8 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.4     # закреплённая версия
+    ports: ["6333:6333"]             # 6333 — API и веб-дашборд
+    volumes:
+      - qdrant-data:/qdrant/storage  # чтобы индекс пережил перезапуск
+volumes:
+  qdrant-data:
