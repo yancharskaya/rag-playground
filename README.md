@@ -30,7 +30,15 @@ faq.md (текст)
 question ──> search.py (энкодер) ──> Top-N релевантных текстов
 
 ## Старт
-python3.10 -m venv .venv    # обязательно указать версию python
-make install                # оздать .venv и установить зависимости из requirements.txt
 
-docker compose -f docker-compose.qdrant.yml up -d # проверка: открыть http://localhost:6333/dashboard — повится пустой список коллекций. Это и есть векторная база.
+make install # создать .venv с необходимой версией python и установить зависимости из requirements.txt
+
+docker compose -f docker-compose.qdrant.yml up -d # поднять сервис. Проверка: открыть http://localhost:6333/dashboard — повится пустой список коллекций. Это и есть векторная база.
+
+make index-faq # проиндексировать faq ОДИН раз (и потом при каждом изменении faq.md)
+
+make search q='аргумент' # семантический поиск
+
+Используемвя версия Ollama 0.12.3 с https://github.com/ollama/ollama/releases?page=9#release-v0.12.3
+
+make agent # запуск агента. должен быть поднят qdrant
